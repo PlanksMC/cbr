@@ -1,0 +1,14 @@
+.frame {
+  display: inline-flex;
+  padding: 3px;
+  line-height: 0;
+  flex-shrink: 0;
+  background: var(--navy-primary);
+  border: 1px solid var(--gold-muted);
+  box-shadow: 0 1px 0 rgba(182, 154, 98, 0.2);
+}
+
+.image {
+  display: block;
+  object-fit: cover;
+}

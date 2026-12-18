@@ -1,0 +1,75 @@
+.base {
+  position: absolute;
+  inset: -14% -10%;
+  width: 120%;
+  height: 128%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.contour {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.faint {
+  opacity: 0.28;
+}
+
+.low {
+  opacity: 0.44;
+}
+
+.index {
+  opacity: 0.6;
+  stroke-width: 1.35;
+}
+
+.accent {
+  stroke: var(--gold-muted);
+  opacity: 0.52;
+  stroke-width: 1.35;
+}
+
+.blue {
+  color: var(--blue-muted);
+}
+
+.gold {
+  color: var(--gold-soft);
+}
+
+.mixed {
+  color: var(--blue-muted);
+}
+
+.subtle {
+  opacity: 0.62;
+}
+
+.medium {
+  opacity: 0.82;
+}
+
+.strong {
+  opacity: 1;
+}
+
+@media (max-width: 700px) {
+  .base {
+    inset: -8% -28%;
+    width: 156%;
+    height: 116%;
+  }
+}

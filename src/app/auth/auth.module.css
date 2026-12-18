@@ -1,0 +1,101 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  color: var(--white);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  color: var(--white);
+  background: var(--navy-deep);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  font-size: 0.9375rem;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.input::placeholder {
+  color: var(--blue-muted);
+}
+
+.input:hover {
+  border-color: var(--blue-muted);
+}
+
+.input:focus {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 1px;
+  border-color: var(--gold-muted);
+}
+
+.error {
+  padding: 13px 15px;
+  background: var(--danger-bg);
+  border: 1px solid rgba(227, 162, 162, 0.4);
+  border-left: 2px solid var(--danger);
+  color: var(--danger);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.message {
+  padding: 13px 15px;
+  background: rgba(182, 154, 98, 0.1);
+  border: 1px solid rgba(182, 154, 98, 0.35);
+  border-left: 2px solid var(--gold-muted);
+  color: var(--gold-soft);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+}
+
+.link {
+  color: var(--gold-soft);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link:hover {
+  color: var(--white);
+}
+
+@media (max-width: 640px) {
+  .actions .button {
+    width: 100%;
+  }
+}

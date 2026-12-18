@@ -1,0 +1,113 @@
+.progress {
+  display: flex;
+  gap: 22px;
+  padding-bottom: 12px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+  color: var(--blue-muted);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.progress span {
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+}
+
+.progress .active {
+  color: var(--gold-soft);
+  border-bottom-color: var(--gold-muted);
+}
+
+.oathIntro {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+
+.oathNote {
+  max-width: 420px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.fullDocumentLink {
+  color: var(--gold-soft);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.fullDocumentLink:hover {
+  color: var(--white);
+}
+
+.oathScroll {
+  max-height: 340px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  background: var(--surface-light-alt);
+}
+
+.acceptance {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 18px;
+  padding: 16px;
+  background: rgba(182, 154, 98, 0.09);
+  border: 1px solid rgba(182, 154, 98, 0.35);
+  border-left: 2px solid var(--gold-muted);
+  color: var(--white);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  cursor: pointer;
+}
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  accent-color: var(--gold-muted);
+  flex-shrink: 0;
+}
+
+.backButton {
+  align-self: flex-start;
+  padding: 6px 0;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.backButton:hover:not(:disabled) {
+  color: var(--gold-soft);
+}
+
+@media (max-width: 640px) {
+  .oathIntro {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .progress {
+    gap: 14px;
+  }
+}
