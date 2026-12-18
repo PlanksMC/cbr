@@ -8,6 +8,7 @@ import {
 } from "@/lib/republic-updates";
 import { requireAdmin } from "@/utils/supabase/admin";
 import { UpdateForm } from "./UpdateForm";
+import { PublishDraftButton } from "./PublishDraftButton";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -64,6 +65,9 @@ export default async function AdminUpdatesPage() {
                   </div>
                   <h3>{record.title}</h3>
                   {record.summary ? <p>{record.summary}</p> : null}
+                  {record.status === "draft" ? (
+                    <PublishDraftButton updateId={record.id} />
+                  ) : null}
                 </article>
               ))}
             </div>

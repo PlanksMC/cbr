@@ -30,6 +30,10 @@ member dashboard. The admin page and every publish action verify the
 administrator role on the server. Row Level Security provides the database
 access boundary as well.
 
+Drafts remain private to administrators and can be published later from the
+recent-postings list. Publishing a draft sets its publication time and makes
+it visible to the selected audience.
+
 ## Posting audiences
 
 - **Everyone (public):** visible to signed-out visitors and all signed-in users.

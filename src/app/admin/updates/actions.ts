@@ -17,6 +17,12 @@ function getString(formData: FormData, key: string): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
+function revalidatePostingPages() {
+  revalidatePath("/updates");
+  revalidatePath("/admin/updates");
+  revalidatePath("/");
+}
+
 export async function createRepublicUpdate(
   _previousState: UpdateActionState,
   formData: FormData
@@ -65,9 +71,7 @@ export async function createRepublicUpdate(
     return { error: `Unable to save the posting: ${error.message}` };
   }
 
-  revalidatePath("/updates");
-  revalidatePath("/admin/updates");
-  revalidatePath("/");
+  revalidatePostingPages();
 
   return {
     message:
@@ -75,4 +79,39 @@ export async function createRepublicUpdate(
         ? "Posting published successfully."
         : "Draft saved successfully.",
   };
+}
+
+export async function publishRepublicUpdate(
+  _previousState: UpdateActionState,
+  formData: FormData
+): Promise<UpdateActionState> {
+  const { supabase, user } = await requireAdmin();
+  const updateId = getString(formData, "updateId");
+
+  if (!/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(updateId)) {
+    return { error: "Choose a valid draft to publish." };
+  }
+
+  const { data, error } = await supabase
+    .from("republic_updates")
+    .update({
+      status: "published",
+      published_at: new Date().toISOString(),
+      updated_by: user.id,
+    })
+    .eq("id", updateId)
+    .eq("status", "draft")
+    .select("id")
+    .maybeSingle();
+
+  if (error) {
+    return { error: `Unable to publish the draft: ${error.message}` };
+  }
+
+  if (!data) {
+    return { error: "This draft no longer exists or has already been published." };
+  }
+
+  revalidatePostingPages();
+  return { message: "Posting published successfully." };
 }
