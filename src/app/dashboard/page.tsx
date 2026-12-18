@@ -12,6 +12,11 @@ export const metadata: Metadata = {
 
 export const instant = false;
 
+type AdminMember = {
+  full_name: string;
+  email: string;
+};
+
 export default async function DashboardPage() {
   const supabase = await createClient();
   const {
@@ -25,6 +30,15 @@ export default async function DashboardPage() {
   const { data: isAdmin, error: adminError } = await supabase.rpc("is_admin");
   if (adminError) {
     throw new Error(`Unable to verify administrator access: ${adminError.message}`);
+  }
+
+  let adminMembers: AdminMember[] = [];
+  if (isAdmin) {
+    const { data, error } = await supabase.rpc("admin_member_directory");
+    if (error) {
+      throw new Error(`Unable to load the member directory: ${error.message}`);
+    }
+    adminMembers = (data ?? []) as AdminMember[];
   }
 
   const metadata = user.user_metadata as { full_name?: unknown } | undefined;
@@ -63,6 +77,7 @@ export default async function DashboardPage() {
             <a href="#status">Membership status</a>
             <Link href="/updates">Republic postings</Link>
             <Link href="/documents">Official documents</Link>
+            {isAdmin ? <a href="#member-directory">Member directory</a> : null}
             {isAdmin ? <Link href="/admin/updates">Admin: publish postings</Link> : null}
             <a href="#account">Account settings</a>
           </nav>
@@ -181,6 +196,50 @@ export default async function DashboardPage() {
               Request password recovery
             </Link>
           </section>
+
+          {isAdmin ? (
+            <section id="member-directory" className={styles.section}>
+              <div className={styles.sectionHead}>
+                <span className={styles.sectionIndex}>06</span>
+                <div>
+                  <p className={styles.sectionEyebrow}>Administrator tools</p>
+                  <h2>Member directory</h2>
+                </div>
+              </div>
+              <p className={styles.directoryNote}>
+                Registered account names and email addresses are visible to
+                administrators only. Passwords and login credentials are never
+                included.
+              </p>
+              {adminMembers.length ? (
+                <div className={styles.memberTableWrap}>
+                  <table className={styles.memberTable}>
+                    <caption className="sr-only">
+                      Registered member names and email addresses
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Name</th>
+                        <th scope="col">Email address</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {adminMembers.map((member, index) => (
+                        <tr key={`${member.email}-${index}`}>
+                          <td>{member.full_name}</td>
+                          <td>{member.email}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <p className={styles.directoryEmpty}>
+                  No registered accounts were found.
+                </p>
+              )}
+            </section>
+          ) : null}
         </div>
       </div>
     </div>

@@ -4,6 +4,9 @@ Republic postings are managed at `/admin/updates` and listed at `/updates`.
 Administrators can save drafts or publish posts for everyone or for accounts
 with confirmed email addresses.
 
+Administrators can also see registered account names and email addresses in
+the member dashboard. The directory does not expose passwords or credentials.
+
 ## App configuration
 
 Local development reads `NEXT_PUBLIC_SUPABASE_URL` and
@@ -38,10 +41,15 @@ where email = 'admin@example.com'
 on conflict (user_id) do update set role = 'admin';
 ```
 
-The administrator signs in and opens the Admin: publish postings link on the
-member dashboard. The admin page and every publish action verify the
-administrator role on the server. Row Level Security provides the database
-access boundary as well.
+For the administrator-only member directory, also apply
+`supabase/migrations/20261219010000_admin_member_directory.sql`. Its database
+function returns only names and email addresses and checks the caller's admin
+role.
+
+The administrator signs in and opens the admin links on the member dashboard.
+The admin page, every publish or delete action, and the member-directory
+function verify the administrator role on the server. Row Level Security
+provides the database access boundary as well.
 
 Drafts remain private to administrators and can be published later from the
 recent-postings list. Publishing a draft sets its publication time and makes

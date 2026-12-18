@@ -335,6 +335,55 @@
   color: var(--dark-text);
 }
 
+.directoryNote {
+  margin-bottom: 16px;
+  color: #526273;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.memberTableWrap {
+  overflow-x: auto;
+  border-top: 1px solid var(--light-border);
+}
+
+.memberTable {
+  width: 100%;
+  min-width: 420px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.memberTable th,
+.memberTable td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--light-border);
+}
+
+.memberTable th {
+  background: var(--surface-light-alt);
+  color: var(--dark-text);
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.memberTable td {
+  color: var(--dark-text);
+  font-size: 0.9375rem;
+}
+
+.memberTable td:last-child {
+  overflow-wrap: anywhere;
+}
+
+.directoryEmpty {
+  padding-block: 16px;
+  color: #526273;
+  font-size: 0.9375rem;
+}
+
 @media (max-width: 900px) {
   .headerInner {
     flex-direction: column;
