@@ -4,11 +4,24 @@ Republic postings are managed at `/admin/updates` and listed at `/updates`.
 Administrators can save drafts or publish posts for everyone or for accounts
 with confirmed email addresses.
 
+## App configuration
+
+Local development reads `NEXT_PUBLIC_SUPABASE_URL` and
+`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from `.env.local`. That file is ignored
+by Git and is not included in deployments. For a Netlify deployment, add the
+same variable names under the site's environment-variable settings and
+redeploy. A publishable key is intended for client-side use; do not use a
+service-role key in the app.
+
 ## Supabase setup
 
 Apply `supabase/migrations/20261219000000_republic_updates.sql` in the Supabase
 SQL editor, or apply the migration with the Supabase CLI after linking the
 project:
+
+The migration can be safely re-applied if its setup was only partially
+completed. It refreshes the API schema cache after creating the tables and
+policies.
 
 ```powershell
 supabase db push

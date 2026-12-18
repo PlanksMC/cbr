@@ -35,6 +35,8 @@ $$;
 revoke all on function public.is_admin() from public;
 grant execute on function public.is_admin() to anon, authenticated;
 
+drop policy if exists "Admins can view administrative roles"
+  on public.admin_roles;
 create policy "Admins can view administrative roles"
   on public.admin_roles
   for select
@@ -130,6 +132,8 @@ create trigger republic_updates_set_updated_at
 
 alter table public.republic_updates enable row level security;
 
+drop policy if exists "Admins manage Republic Postings"
+  on public.republic_updates;
 create policy "Admins manage Republic Postings"
   on public.republic_updates
   for all
@@ -137,12 +141,16 @@ create policy "Admins manage Republic Postings"
   using (public.is_admin())
   with check (public.is_admin());
 
+drop policy if exists "Everyone can view public postings"
+  on public.republic_updates;
 create policy "Everyone can view public postings"
   on public.republic_updates
   for select
   to anon, authenticated
   using (status = 'published' and audience = 'public');
 
+drop policy if exists "Confirmed accounts can view confirmed-account postings"
+  on public.republic_updates;
 create policy "Confirmed accounts can view confirmed-account postings"
   on public.republic_updates
   for select
@@ -155,3 +163,5 @@ create policy "Confirmed accounts can view confirmed-account postings"
 
 grant select on public.republic_updates to anon, authenticated;
 grant insert, update, delete on public.republic_updates to authenticated;
+
+notify pgrst, 'reload schema';
