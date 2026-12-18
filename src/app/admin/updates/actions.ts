@@ -115,3 +115,33 @@ export async function publishRepublicUpdate(
   revalidatePostingPages();
   return { message: "Posting published successfully." };
 }
+
+export async function deleteRepublicUpdate(
+  _previousState: UpdateActionState,
+  formData: FormData
+): Promise<UpdateActionState> {
+  const { supabase } = await requireAdmin();
+  const updateId = getString(formData, "updateId");
+
+  if (!/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(updateId)) {
+    return { error: "Choose a valid posting to delete." };
+  }
+
+  const { data, error } = await supabase
+    .from("republic_updates")
+    .delete()
+    .eq("id", updateId)
+    .select("id")
+    .maybeSingle();
+
+  if (error) {
+    return { error: `Unable to delete the posting: ${error.message}` };
+  }
+
+  if (!data) {
+    return { error: "This posting no longer exists or has already been deleted." };
+  }
+
+  revalidatePostingPages();
+  return { message: "Posting deleted successfully." };
+}

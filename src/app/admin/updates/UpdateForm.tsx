@@ -41,7 +41,7 @@ export function UpdateForm() {
 
       <div className={styles.actions}>
         <button
-          className="button button-secondary"
+          className="button button-dark"
           type="submit"
           name="status"
           value="draft"

@@ -45,7 +45,8 @@ access boundary as well.
 
 Drafts remain private to administrators and can be published later from the
 recent-postings list. Publishing a draft sets its publication time and makes
-it visible to the selected audience.
+it visible to the selected audience. Administrators can permanently delete a
+posting from that list after confirming the action.
 
 ## Posting audiences
 

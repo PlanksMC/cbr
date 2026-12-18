@@ -9,6 +9,7 @@ import {
 import { requireAdmin } from "@/utils/supabase/admin";
 import { UpdateForm } from "./UpdateForm";
 import { PublishDraftButton } from "./PublishDraftButton";
+import { DeletePostingButton } from "./DeletePostingButton";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -68,6 +69,10 @@ export default async function AdminUpdatesPage() {
                   {record.status === "draft" ? (
                     <PublishDraftButton updateId={record.id} />
                   ) : null}
+                  <DeletePostingButton
+                    updateId={record.id}
+                    title={record.title}
+                  />
                 </article>
               ))}
             </div>
