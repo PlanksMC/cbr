@@ -183,13 +183,13 @@
   font-size: 0.6875rem;
 }
 
-.deleteButton {
+.deleteControl .deleteButton {
   background: #762f2f;
   border-color: #762f2f;
   color: #fff;
 }
 
-.deleteButton:hover:not(:disabled) {
+.deleteControl .deleteButton:hover:not(:disabled) {
   background: #5f2525;
   border-color: #5f2525;
 }
