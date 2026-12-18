@@ -184,8 +184,14 @@
 }
 
 .deleteButton {
-  border-color: #9a4545;
-  color: #762f2f;
+  background: #762f2f;
+  border-color: #762f2f;
+  color: #fff;
+}
+
+.deleteButton:hover:not(:disabled) {
+  background: #5f2525;
+  border-color: #5f2525;
 }
 
 @media (max-width: 900px) {
